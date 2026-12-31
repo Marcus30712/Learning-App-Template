@@ -195,8 +195,8 @@ def check_pack(path):
             rep.errors.append(f"[pack.json] {key} 칸이 없어요")
     if pack.get("id") and pack["id"] != slug:
         rep.errors.append(f"[pack.json] id「{pack['id']}」가 폴더 이름「{slug}」과 달라요")
-    if pack.get("example") is True and slug != "example-co":
-        rep.errors.append("[pack.json] example: true 는 example-co 팩에만 쓸 수 있어요")
+    if pack.get("example") is True and not slug.startswith("example-"):
+        rep.errors.append("[pack.json] example: true 는 이름이 example-로 시작하는 본보기 팩에만 쓸 수 있어요")
 
     source_ids = set()
     sources = pack.get("sources")

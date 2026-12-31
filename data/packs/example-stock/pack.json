@@ -1,0 +1,34 @@
+{
+ "id": "example-stock",
+ "name": "재고 숫자 읽기 첫걸음",
+ "role": "매장 초보 관리자",
+ "summary": "일반 교육 과정 본보기. 가상의 옷가게 「예시상점」으로 재고회전율과 재고 보유 일수를 익혀요",
+ "lang": "ko",
+ "version": "2027-01-01",
+ "example": true,
+ "focus": [
+  "재고회전율",
+  "평균 재고",
+  "재고 보유 일수"
+ ],
+ "sources": [
+  {
+   "id": "openstax",
+   "title": "OpenStax · Principles of Accounting, Volume 1 · 10.5 Examine the Efficiency of Inventory Management Using Financial Ratios (CC BY-NC-SA 4.0 · Access for free at openstax.org)",
+   "kind": "web",
+   "url": "https://openstax.org/books/principles-financial-accounting/pages/10-5-examine-the-efficiency-of-inventory-management-using-financial-ratios"
+  },
+  {
+   "id": "case",
+   "title": "예시상점 숫자표 (가상 사례. 실제 가게가 아니에요)",
+   "kind": "case"
+  }
+ ],
+ "chapters": [
+  {
+   "id": 1,
+   "title": "재고 숫자 읽기",
+   "file": "ch1.json"
+  }
+ ]
+}
