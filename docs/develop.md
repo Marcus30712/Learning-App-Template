@@ -52,6 +52,8 @@ build.py               배포 빌드
 sw.js                  오프라인용 서비스 작업자(빌드가 값을 채움)
 .github/workflows/pages.yml   main에 올리면 시험·자료 점검 뒤 빌드해서 GitHub Pages에 공개
 .github/workflows/tests.yml   변경 요청(PR)마다 전체 시험
+.github/workflows/sources.yml 매주 한 번 출처 주소 점검
+tools/check_sources.py        출처 주소가 열리는지 보는 도구
 tests/unit/            단위 시험(node)
 tests/*_test.py        점검기·빌드·브라우저 시험(pytest)
 ```

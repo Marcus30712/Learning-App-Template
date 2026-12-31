@@ -1,0 +1,26 @@
+# 매주 한 번, 모든 과정의 출처 주소가 아직 열리는지 본다. 사람이 지켜보지 않아도 돈다.
+# 없어진 주소(404·410)가 있으면 이 실행이 "실패"로 끝난다. 실패 알림은 이 파일의 시간표를 마지막으로 고친
+# 계정에, 그 계정의 Actions 알림이 켜져 있을 때 간다. 알림이 안 오면 저장소의 Actions 탭에서 직접 본다.
+# 공개 저장소는 60일 동안 활동이 없으면 GitHub가 예약 실행을 끈다(Actions 탭에서 다시 켠다).
+# 이 실행은 아무것도 고치거나 공개하지 않는다. 고치는 일은 공장 절차(AGENTS.md)를 따른다.
+name: Sources
+
+on:
+  schedule:
+    - cron: "17 1 * * 1"   # 매주 월요일 01:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 출처 주소 점검 (모든 과정)
+        run: python3 tools/check_sources.py --all

@@ -230,6 +230,17 @@ def test_pack_id_must_match_folder(tmp_path):
     assert "id" in errs(write_pack(tmp_path, pack_over={"id": "other"}))
 
 
+def test_truefalse_all_same_answer_warns(tmp_path):
+    """한 레슨의 참/거짓이 2개 이상인데 답이 모두 같으면 찍어서 맞히기 쉬우므로 경고(오류는 아님)"""
+    tf = lambda a: mk("truefalse", q="q", answer=a)
+    same = write_pack(tmp_path, name="tf1", pack_over={"id": "tf1"}, lessons=[good_lesson(items=good_items() + [tf(True)])])
+    assert "참/거짓" in warns(same) and errs(same) == ""
+    mixed = write_pack(tmp_path, name="tf2", pack_over={"id": "tf2"}, lessons=[good_lesson(items=good_items() + [tf(False)])])
+    assert "참/거짓" not in warns(mixed)
+    one = write_pack(tmp_path, name="tf3", pack_over={"id": "tf3"})  # 참/거짓이 1개뿐이면 조용히
+    assert "참/거짓" not in warns(one)
+
+
 def test_kind_must_be_company_or_course(tmp_path):
     assert "kind" not in errs(write_pack(tmp_path, name="k1", pack_over={"id": "k1", "kind": "course"}))
     assert "kind" not in errs(write_pack(tmp_path, name="k2", pack_over={"id": "k2", "kind": "company"}))
