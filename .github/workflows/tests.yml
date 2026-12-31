@@ -1,0 +1,45 @@
+# 변경 요청(PR)마다 전체 시험을 돌린다. 통과한 것을 확인하고 main에 넣는다.
+# (GitHub가 대신 막아 주려면 저장소 Settings → Branches에서 main 보호 규칙을 켠다.)
+name: Tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 준비물 설치
+        run: |
+          npm ci
+          pip install -r requirements-dev.txt
+          sudo apt-get update
+          sudo apt-get install -y fonts-nanum
+          python3 -m playwright install --with-deps chromium
+      - name: 단위 시험
+        run: npm test
+      - name: 자료 점검 (모든 팩)
+        run: |
+          for d in data/packs/*/; do
+            [ -f "$d/pack.json" ] || continue
+            python3 tools/check_pack.py "$(basename "$d")"
+          done
+      - name: 파이썬 시험 (빌드·브라우저 포함)
+        run: python3 -m pytest tests -q

@@ -132,6 +132,8 @@ The template includes a fictional company, **예시컴퍼니** (`data/packs/exam
 
 ## More
 
+- The steps from a course order to publishing: [factory procedure](AGENTS.md), [work order form](docs/factory/work-order-template.md), [content review checklist](docs/factory/review-checklist.md) (Korean)
+- What was made and when: [LOG.md](LOG.md) (Korean)
 - Development and tests: [docs/develop.md](docs/develop.md) (Korean)
 - Conversion rules and lesson format Claude follows: [CLAUDE.md](CLAUDE.md) (Korean)
 - License: [MIT](LICENSE)
