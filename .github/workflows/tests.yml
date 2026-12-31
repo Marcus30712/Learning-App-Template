@@ -1,5 +1,5 @@
 # 변경 요청(PR)마다 전체 시험을 돌린다. 통과한 것을 확인하고 main에 넣는다.
-# (GitHub가 대신 막아 주려면 저장소 Settings → Branches에서 main 보호 규칙을 켠다.)
+# (이 저장소는 Settings → Rules에서 main에 "test 통과 필수"를 켜 두었다. 틀로 새 저장소를 만들면 다시 켜야 한다.)
 name: Tests
 
 on:

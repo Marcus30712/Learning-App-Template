@@ -279,6 +279,61 @@ def test_customer_speak_has_four_step_labels(open_page, example_url, browser):
     assert p.errors == []
 
 
+def test_lesson_notes_reopen_without_losing_answer(open_page, example_url):
+    """문제를 풀다가 「레슨 설명 다시 보기」를 열고 닫아도 고른 답과 저장이 그대로다"""
+    p = open_page(example_url)
+    page = p.page
+    home_ready(page)
+    page.locator("#now-start").click()
+    lesson = load_lesson(EXAMPLE, "example-co", "1-1")
+    for _ in lesson["cards"]:
+        page.locator("#next").click()
+    page.wait_for_selector(".item-view")
+    idx = int(page.locator(".item-view").get_attribute("data-index"))
+    assert lesson["items"][idx]["type"] in ("choice", "best", "blank", "truefalse"), "첫 문제는 고르기 계열이어야 이 시험이 맞다"
+    option = page.locator(".item-view [role=radio], .item-view .opt.tf").first
+    option.click()
+    expect(page.locator("#check")).to_be_enabled()
+    before = save_of(page)
+    page.locator(".study-notes").click()
+    expect(page.locator(".notes-dialog section")).to_have_count(len(lesson["cards"]))
+    expect(page.locator(".notes-dialog")).to_contain_text(lesson["cards"][0]["say"][:20])
+    fits(page, "설명 다시 보기")
+    page.locator(".notes-dialog .primary").click()
+    expect(page.locator(".notes-dialog")).to_have_count(0)
+    expect(page.locator("#check")).to_be_enabled()
+    assert save_of(page) == before
+    assert p.errors == []
+
+
+def test_import_does_not_claim_success_when_storage_fails(open_page, example_url):
+    """저장 공간에 쓸 수 없으면 가져오기를 성공했다고 말하지 않고, 지금 기록을 그대로 둔다"""
+    p = open_page(example_url)
+    page = p.page
+    home_ready(page)
+    before = save_of(page)
+    incoming = dict(before, xp=4321)
+    page.locator('.tab[data-go="settings"]').click()
+    page.wait_for_selector("#import-file", state="attached")
+    page.evaluate("() => { window.__setItem = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new Error('full'); }; }")
+    page.locator("#import-file").set_input_files(
+        {"name": "save.json", "mimeType": "application/json", "buffer": json.dumps(incoming).encode()})
+    page.locator(".modal .btn.primary").click()
+    expect(page.locator(".toast.bad")).to_have_count(1)
+    page.wait_for_timeout(300)  # 알림은 몇 초 뒤 사라지므로 기다리는 expect 대신 지금 화면을 본다
+    assert page.locator(".toast:not(.bad)").count() == 0, page.locator(".toast").all_inner_texts()
+    expect(page.locator(".settings-screen")).to_have_count(1)  # 화면도 설정에 그대로
+    # 저장 공간이 돌아온 뒤 다음 저장에 가져오려던 기록이 섞여 들어가면 안 된다(앱이 쥔 기록이 그대로인지)
+    page.evaluate("() => { Storage.prototype.setItem = window.__setItem; }")
+    page.locator('.tab[data-go="home"]').click()
+    home_ready(page)
+    page.locator('.tab[data-go="settings"]').click()
+    page.locator('.settings-screen .seg-btn[data-value="false"]').first.click()  # 소리 끄기 → 저장이 한 번 일어난다
+    after = save_of(page)
+    assert after["settings"]["sound"] is False
+    assert after["xp"] == before["xp"] != 4321
+
+
 def test_two_packs_chooser(open_page, two_url):
     p = open_page(two_url)
     page = p.page

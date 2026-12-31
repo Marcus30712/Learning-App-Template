@@ -58,12 +58,17 @@ function createApp(cfg, index, loaded) {
       const p = app.save.packs && Object.hasOwn(app.save.packs, packId) ? app.save.packs[packId] : null;
       return p || newPackProgress();
     },
-    commit(next) {
+    /**
+     * 저장한다. requireStorage면 기기에 쓰지 못했을 때 지금 기록을 그대로 두고 false를 돌려준다(가져오기처럼 되돌릴 수 없는 일).
+     * 저장소가 아예 없는 브라우저(사생활 보호 모드 등)는 전처럼 이번에 열어 둔 동안만 기억한다.
+     */
+    commit(next, requireStorage = false) {
+      const failed = storage ? !store(storage, next, saveKey(cfg)) : false;
+      if (failed) toast(t`저장하지 못했어요. 저장 공간을 확인해 주세요.`, "bad");
+      if (failed && requireStorage) return false;
       app.save = next;
-      if (storage) {
-        if (!store(storage, next, saveKey(cfg))) toast(t`저장하지 못했어요. 저장 공간을 확인해 주세요.`, "bad");
-      }
       persist();
+      return true;
     },
     badgeCtx() { return badgeCtx(index, app.pack() && app.pack().id); },
     /** 장 하나(한 번 받은 것은 다시 쓰고, 실패한 것은 다음에 다시 받는다) */
@@ -84,10 +89,11 @@ function createApp(cfg, index, loaded) {
     },
     replaceSave(next) {
       // 가져온 저장도 앱을 열 때처럼 오늘 날짜로 정리한다(옛 날짜의 퀘스트·연속 기록이 남지 않게)
-      app.commit(startDay(next, app.today()));
+      if (!app.commit(startDay(next, app.today()), true)) return false;
       setLang(next.settings.lang);
       document.documentElement.lang = lang();
       app.show(app.pack() ? "home" : "chooser");
+      return true;
     },
     show(name, params = {}) {
       let screen = SCREENS[name] ? name : "home";
