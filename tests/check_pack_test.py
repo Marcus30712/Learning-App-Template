@@ -230,6 +230,12 @@ def test_pack_id_must_match_folder(tmp_path):
     assert "id" in errs(write_pack(tmp_path, pack_over={"id": "other"}))
 
 
+def test_kind_must_be_company_or_course(tmp_path):
+    assert "kind" not in errs(write_pack(tmp_path, name="k1", pack_over={"id": "k1", "kind": "course"}))
+    assert "kind" not in errs(write_pack(tmp_path, name="k2", pack_over={"id": "k2", "kind": "company"}))
+    assert "kind" in errs(write_pack(tmp_path, name="k3", pack_over={"id": "k3", "kind": "lecture"}))
+
+
 def test_example_flag_only_for_example_packs(tmp_path):
     """본보기 표시는 이름이 example-로 시작하는 팩에만 쓸 수 있다(본보기가 진짜 과정을 가리지 않게)"""
     assert "example" in errs(write_pack(tmp_path, pack_over={"example": True}))

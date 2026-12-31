@@ -3,6 +3,7 @@ import { loadConfig, saveKey, themeKey } from "./config.js";
 import { localDate } from "./core/today.js";
 import { t, setLang, usePack, deviceLang, lang } from "./core/i18n.js";
 import { createSound } from "./core/sound.js";
+import { hasCourse, setCourseMode } from "./core/vocab.js";
 import { loadEx, store, newPackProgress, pickPack } from "./save/save.js";
 import { createPersist } from "./save/persist.js";
 import { packIndex, loadChapter } from "./pack/packs.js";
@@ -110,8 +111,8 @@ function createApp(cfg, index, loaded) {
 function emptyScreen(cfg) {
   mount(root, el("div", { class: "screen empty-screen" }, el("main", null,
     el("h1", null, cfg.name),
-    el("p", null, t`아직 회사 자료가 없어요.`),
-    el("p", { class: "muted" }, t`data/packs 폴더에 회사 자료를 넣은 뒤 다시 열어 주세요.`))));
+    el("p", null, t`아직 학습 자료가 없어요.`),
+    el("p", { class: "muted" }, t`data/packs 폴더에 학습 자료를 넣은 뒤 다시 열어 주세요.`))));
 }
 
 async function boot() {
@@ -132,6 +133,7 @@ async function boot() {
   document.documentElement.lang = lang();
 
   const index = visiblePacks(await loadIndex(), cfg.keepExample);
+  setCourseMode(hasCourse(index)); // 일반 과정이 하나라도 있으면 화면 낱말을 「과정」 기준으로
   const app = createApp(cfg, index, loaded);
   window.__app = app; // 개발·시험에서 상태를 볼 수 있게
 

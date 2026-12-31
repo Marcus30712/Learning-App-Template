@@ -23,6 +23,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 EXAMPLE = os.path.join(ROOT, "tests", "fixtures", "packs-example")
 CONFIG = os.path.join(ROOT, "tests", "fixtures", "app.config.json")
 TWO = os.path.join(ROOT, "tests", "fixtures", "packs-two")
+COURSE = os.path.join(ROOT, "tests", "fixtures", "packs-course")
 HTML = os.path.join(ROOT, "tests", "fixtures", "packs-html")
 IMG = os.path.join(ROOT, "docs", "img")
 with open(CONFIG, encoding="utf-8") as _f:
@@ -84,6 +85,12 @@ def example_url():
 @pytest.fixture(scope="module")
 def two_url():
     with dev_server(TWO) as u:
+        yield u
+
+
+@pytest.fixture(scope="module")
+def course_url():
+    with dev_server(COURSE) as u:
         yield u
 
 
@@ -332,6 +339,43 @@ def test_import_does_not_claim_success_when_storage_fails(open_page, example_url
     after = save_of(page)
     assert after["settings"]["sound"] is False
     assert after["xp"] == before["xp"] != 4321
+
+
+def test_course_pack_uses_course_words(open_page, course_url, two_url):
+    """일반 과정이 하나라도 있으면 「과정」 기준 문구, 회사 면접 준비만 있으면 지금 문구 그대로"""
+    p = open_page(course_url)
+    page = p.page
+    page.wait_for_selector(".chooser-screen")
+    expect(page.locator(".chooser-screen h1")).to_have_text("과정 고르기")
+    expect(page.locator(".chooser-screen")).not_to_contain_text("회사")
+    fits(page, "과정 고르기")
+    page.locator('[data-pack="stock-course"]').click()
+    home_ready(page)
+    expect(page.locator("#pack-chip")).to_have_attribute("aria-label", "과정 바꾸기: 재고 첫걸음")
+    expect(page.locator(".lv-name")).to_have_text("입문자")
+    expect(page.locator(".badge-list")).to_contain_text("과정 완료")
+    expect(page.locator(".badge-list")).not_to_contain_text("회사")
+    page.locator("#now-start").click()
+    play(page, load_lesson(COURSE, "stock-course", "1-1"), stop_at_speak=True)
+    expect(page.locator(".speak-head")).to_have_text("설명해 보기")
+    fits(page, "설명해 보기")
+    assert p.errors == []
+    # 같은 앱 안의 회사 면접 준비 과정은 말해 보기가 「면접관 질문」 그대로
+    page.locator("#quit").click()
+    page.locator(".modal .btn:not(.primary)").click()  # 그만두기
+    home_ready(page)
+    page.locator("#pack-chip").click()
+    page.locator('[data-pack="alpha-co"]').click()
+    home_ready(page)
+    page.locator("#now-start").click()
+    play(page, load_lesson(COURSE, "alpha-co", "1-1"), stop_at_speak=True)
+    expect(page.locator(".speak-head")).to_have_text("면접관 질문")
+    assert p.errors == []
+    # 회사 면접 준비 과정만 있는 앱은 문구가 그대로
+    q = open_page(two_url)
+    q.page.wait_for_selector(".chooser-screen")
+    expect(q.page.locator(".chooser-screen h1")).to_have_text("회사 고르기")
+    assert q.errors == []
 
 
 def test_two_packs_chooser(open_page, two_url):

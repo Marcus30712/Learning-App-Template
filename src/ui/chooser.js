@@ -1,6 +1,7 @@
 // 회사 고르기: 회사 카드(이름·직무·한 줄 소개, 예시면 「예시」 표시)와 끝낸 레슨 수
 import { el, mount, icon } from "./dom.js";
 import { t } from "../core/i18n.js";
+import { isCourse } from "../core/vocab.js";
 
 function lessonCount(pack) {
   return pack.chapters.reduce((n, c) => n + c.lessons.length, 0);
@@ -28,8 +29,8 @@ export function render(root, app) {
       el("span", { class: "app-mark", "aria-hidden": "true" }, app.cfg.iconText),
       el("span", { class: "app-name" }, app.cfg.name)),
     el("main", null,
-      el("h1", null, t`회사 고르기`),
-      el("p", { class: "muted" }, t`연습할 회사를 골라요. 회사마다 진도가 따로 남아요.`),
+      el("h1", null, isCourse() ? t`과정 고르기` : t`회사 고르기`),
+      el("p", { class: "muted" }, isCourse() ? t`공부할 과정을 골라요. 과정마다 진도가 따로 남아요.` : t`연습할 회사를 골라요. 회사마다 진도가 따로 남아요.`),
       el("ul", { class: "pack-list" }, cards),
-      el("p", { class: "muted small-note" }, t`회사를 더하려면 회사 자료를 data/packs 폴더에 넣어요(README 참고).`))));
+      el("p", { class: "muted small-note" }, isCourse() ? t`과정을 더하려면 과정 자료를 data/packs 폴더에 넣어요(README 참고).` : t`회사를 더하려면 회사 자료를 data/packs 폴더에 넣어요(README 참고).`))));
 }

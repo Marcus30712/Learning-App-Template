@@ -11,9 +11,10 @@ const chapters = pack.chapters.map((c) => readJson(c.file));
 
 test("makePackIndex: 예시 팩에서 정해진 모양을 만든다", () => {
   const [p] = makePackIndex([{ pack, chapters }]);
-  assert.deepEqual(Object.keys(p).sort(), ["chapters", "example", "id", "name", "role", "sources", "summary", "version"]);
+  assert.deepEqual(Object.keys(p).sort(), ["chapters", "example", "id", "kind", "name", "role", "sources", "summary", "version"]);
   assert.equal(p.id, "example-co");
   assert.equal(p.example, true);
+  assert.equal(p.kind, "company"); // 종류를 안 적으면 회사 면접 준비
   assert.equal(p.chapters.length, 5);
   const ch = p.chapters[0];
   assert.deepEqual(Object.keys(ch).sort(), ["file", "id", "lessons", "title"]);

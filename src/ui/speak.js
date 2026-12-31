@@ -25,7 +25,7 @@ function modelNode(item) {
 export function renderSpeak(item, pack, onRate, tag = null) {
   const customer = item.mode === "customer";
   const head = el("p", { class: `speak-head ${customer ? "customer" : "interview"}` },
-    icon(customer ? "chat" : "mic"), el("span", null, customer ? t`고객 문의` : t`면접관 질문`));
+    icon(customer ? "chat" : "mic"), el("span", null, customer ? t`고객 문의` : (pack && pack.kind === "course" ? t`설명해 보기` : t`면접관 질문`)));
   const q = el("h1", { class: "speak-q" }, item.q);
   const card = el("article", { class: "speak-card", data: { side: "front" } });
   const front = [
