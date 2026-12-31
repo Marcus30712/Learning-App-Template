@@ -230,8 +230,13 @@ def test_pack_id_must_match_folder(tmp_path):
     assert "id" in errs(write_pack(tmp_path, pack_over={"id": "other"}))
 
 
-def test_example_flag_only_for_example_co(tmp_path):
+def test_example_flag_only_for_example_packs(tmp_path):
+    """본보기 표시는 이름이 example-로 시작하는 팩에만 쓸 수 있다(본보기가 진짜 과정을 가리지 않게)"""
     assert "example" in errs(write_pack(tmp_path, pack_over={"example": True}))
+    ok = write_pack(tmp_path, name="example-stock", pack_over={"id": "example-stock", "example": True})
+    assert "example" not in errs(ok)
+    bad = write_pack(tmp_path, name="examples", pack_over={"id": "examples", "example": True})
+    assert "example" in errs(bad)
 
 
 def test_all_answers_same_is_error(tmp_path):

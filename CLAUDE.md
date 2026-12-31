@@ -100,7 +100,7 @@
 | `focus` | ✓ | 중점 주제 글 배열 |
 | `sources` | ✓ | 출처 목록. 각 항목 `{ "id", "title" }` 필수, `kind`(`job-posting`·`pdf`·`docx`·`image`·`web`·`md` 등), 웹이면 `url`. `id`는 겹치면 안 됨 |
 | `chapters` | ✓ | `[{ "id": 1, "title": "…", "file": "ch1.json" }]`. `id`는 정수 1, 2, 3 …을 빈틈없이 차례로, `title`은 꼭(없으면 앱이 그 장을 빼므로 점검기 오류). `file`은 장 파일 이름(권장 `ch1.json`, `ch2.json` …). 빌드는 영문·숫자·`-`·`_`로 된 `.json` 이름만 받는다 |
-| `example` | ✗ | **쓰지 않는다.** `example-co`만 쓸 수 있다 |
+| `example` | ✗ | **쓰지 않는다.** 이름이 `example-`로 시작하는 본보기 팩만 쓸 수 있다 |
 
 - `chapters`에 적은 파일은 모두 있어야 한다. 폴더 안에서 `ch`로 시작하는 `.json` 파일은 모두 `chapters`에 있어야 한다(오류).
 
