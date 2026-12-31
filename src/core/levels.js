@@ -5,6 +5,9 @@ export const LEVEL_MAX = 30;
 export const LEVEL_BASE = 30;   // 1→2에 필요한 XP
 export const LEVEL_STEP = 10;   // 레벨마다 더 필요한 XP
 
+import { isCourse } from "./vocab.js";
+
+const COURSE_TITLES = ["입문자", "학습자", "연습생", "실전 연습생", "숙련자", "마스터"]; // I18N_SKIP: 일반 과정용 한국어 이름표
 const TITLES = ["지원자", "준비생", "면접 준비생", "실전 연습생", "답변 장인", "면접 마스터"]; // I18N_SKIP: 한국어 이름표, 영어는 key로
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const okXp = (xp) => (typeof xp === "number" && Number.isFinite(xp) && xp > 0 ? xp : 0);
@@ -32,10 +35,12 @@ export function levelProgress(xp) {
   return { level, into: okXp(xp) - base, need: xpForLevel(level + 1) - base };
 }
 
-/** 이름표: 5레벨마다 바뀐다. key는 영어판 열쇠(level.title.1~6) */
+/** 이름표: 5레벨마다 바뀐다. key는 영어판 열쇠(level.title.1~6, 일반 과정이 있으면 level.title.course.1~6) */
 export function levelTitle(L) {
   const tier = Math.floor((clampLevel(L) - 1) / 5);
-  return { ko: TITLES[tier], key: `level.title.${tier + 1}` };
+  return isCourse()
+    ? { ko: COURSE_TITLES[tier], key: `level.title.course.${tier + 1}` }
+    : { ko: TITLES[tier], key: `level.title.${tier + 1}` };
 }
 
 export const newLevels = () => ({ granted: 1 });

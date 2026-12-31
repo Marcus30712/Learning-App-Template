@@ -3,7 +3,7 @@ import { el, mount, icon } from "./dom.js";
 import { levelName } from "./nav.js";
 import { hintKindHere, openInstallSheet } from "./installsheet.js";
 import { QUESTS, CHEST_XP } from "../reward/quests.js";
-import { BADGES } from "../reward/badges.js";
+import { BADGES, badgeText } from "../reward/badges.js";
 import { t, tx } from "../core/i18n.js";
 
 export function render(root, app, params = {}) {
@@ -46,7 +46,7 @@ export function render(root, app, params = {}) {
         : null,
       badges.length
         ? el("section", { class: "panel" }, el("h2", null, t`새 배지`), el("ul", { class: "badge-list" },
-          badges.map((b) => el("li", { class: "badge got" }, icon("badge"), el("span", null, tx(`badge.${b.id}.name`, b.name))))))
+          badges.map((b) => el("li", { class: "badge got" }, icon("badge"), el("span", null, tx(badgeText(b).nameKey, badgeText(b).name))))))
         : null),
     el("footer", { class: "lesson-foot" }, el("button", { type: "button", class: "btn primary wide", id: "done-next", onclick: next }, t`계속`))));
   root.querySelector("#done-next").focus({ preventScroll: true });

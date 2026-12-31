@@ -1,10 +1,11 @@
 // 홈(학습 길): 상태 줄, 지금 할 레슨, 오늘 복습, 오늘의 퀘스트, 장·레슨 목록(잠금·새 내용 점), 배지
 import { el, mount, icon, bar, dialog, toast } from "./dom.js";
 import { statusBar, tabBar } from "./nav.js";
+import { isCourse } from "../core/vocab.js";
 import { curriculum, nextLesson } from "../pack/curriculum.js";
 import { dueToday } from "../lesson/review.js";
 import { QUESTS, CHEST_XP } from "../reward/quests.js";
-import { BADGES } from "../reward/badges.js";
+import { BADGES, badgeText } from "../reward/badges.js";
 import { t, tx } from "../core/i18n.js";
 
 function header(app, pack) {
@@ -13,7 +14,7 @@ function header(app, pack) {
   return el("header", { class: "top" },
     el("span", { class: "app-mark", "aria-hidden": "true" }, app.cfg.iconText),
     many
-      ? el("button", { type: "button", class: "pack-chip", id: "pack-chip", "aria-label": t`회사 바꾸기: ${pack.name}`, onclick: () => app.show("chooser") },
+      ? el("button", { type: "button", class: "pack-chip", id: "pack-chip", "aria-label": isCourse() ? t`과정 바꾸기: ${pack.name}` : t`회사 바꾸기: ${pack.name}`, onclick: () => app.show("chooser") },
         name, icon("swap"))
       : el("span", { class: "pack-chip static", id: "pack-chip" }, name));
 }
@@ -115,8 +116,8 @@ function badgePanel(app) {
   const have = new Set(app.save.badges);
   return el("section", { class: "panel badges" },
     el("h2", null, t`배지 ${have.size}/${BADGES.length}`),
-    el("ul", { class: "badge-list" }, BADGES.map((b) => el("li", { class: `badge${have.has(b.id) ? " got" : ""}`, title: tx(`badge.${b.id}.desc`, b.desc) },
-      icon("badge"), el("span", null, tx(`badge.${b.id}.name`, b.name)),
+    el("ul", { class: "badge-list" }, BADGES.map((b) => el("li", { class: `badge${have.has(b.id) ? " got" : ""}`, title: tx(badgeText(b).descKey, badgeText(b).desc) },
+      icon("badge"), el("span", null, tx(badgeText(b).nameKey, badgeText(b).name)),
       el("span", { class: "sr" }, have.has(b.id) ? t`받음` : t`아직`)))));
 }
 

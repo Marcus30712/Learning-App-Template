@@ -1,0 +1,53 @@
+{
+ "id": 1,
+ "title": "1장",
+ "lessons": [
+  {
+   "id": "1-1",
+   "title": "재고란",
+   "goal": "재고를 설명한다",
+   "summary": [
+    "재고는 팔려고 사 둔 상품"
+   ],
+   "cards": [
+    {
+     "say": "재고는 팔려고 사 둔 상품이에요.",
+     "src": {
+      "id": "book",
+      "loc": "1쪽"
+     }
+    }
+   ],
+   "items": [
+    {
+     "type": "truefalse",
+     "concept": "재고",
+     "q": "재고는 팔려고 사 둔 상품이다.",
+     "answer": true,
+     "explain": "맞아요.",
+     "src": {
+      "id": "book",
+      "loc": "1쪽"
+     }
+    },
+    {
+     "type": "speak",
+     "mode": "interview",
+     "concept": "재고 설명",
+     "q": "재고가 무엇인지 설명해 보세요.",
+     "model": "재고는 팔려고 사 둔 상품이에요.",
+     "keys": [
+      "팔려고",
+      "사 둔",
+      "상품"
+     ],
+     "explain": "뜻을 말해요.",
+     "src": {
+      "id": "book",
+      "loc": "1쪽"
+     }
+    }
+   ]
+  }
+ ]
+}

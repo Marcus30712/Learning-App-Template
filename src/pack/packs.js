@@ -43,6 +43,7 @@ function normPack(p) {
     role: strOr(p.role),
     summary: strOr(p.summary),
     example: p.example === true,
+    kind: p.kind === "course" ? "course" : "company", // 일반 과정 | 회사 면접 준비(기본)
     version: strOr(p.version),
     sources: normSources(p.sources),
     chapters: (Array.isArray(p.chapters) ? p.chapters : []).map(normChapter).filter(Boolean),

@@ -5,6 +5,7 @@
  "summary": "일반 교육 과정 본보기. 가상의 옷가게 「예시상점」으로 재고회전율과 재고 보유 일수를 익혀요",
  "lang": "ko",
  "version": "2027-01-01",
+ "kind": "course",
  "example": true,
  "focus": [
   "재고회전율",

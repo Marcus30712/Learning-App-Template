@@ -70,9 +70,14 @@ test("en.json: 화면 문구(t``) 열쇠마다 영어가 있고, 레벨 칭호·
   for (let i = 1; i <= 6; i++) assert.equal(typeof en.data[`level.title.${i}`], "string");
   const { BADGES } = await import("../../src/reward/badges.js");
   const { QUESTS } = await import("../../src/reward/quests.js");
+  for (let i = 1; i <= 6; i++) assert.equal(typeof en.data[`level.title.course.${i}`], "string");
   for (const b of BADGES) {
     assert.equal(typeof en.data[`badge.${b.id}.name`], "string", b.id);
     assert.equal(typeof en.data[`badge.${b.id}.desc`], "string", b.id);
+    if (b.course) { // 일반 과정 기준 문구가 있는 배지는 영어도 있어야 한다
+      assert.equal(typeof en.data[`badge.${b.id}.name.course`], "string", b.id);
+      assert.equal(typeof en.data[`badge.${b.id}.desc.course`], "string", b.id);
+    }
   }
   for (const q of QUESTS) assert.equal(typeof en.data[`quest.${q.id}.name`], "string", q.id);
   // 영어 문구에 한글이 섞이지 않는다

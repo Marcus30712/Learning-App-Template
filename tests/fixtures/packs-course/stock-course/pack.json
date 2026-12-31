@@ -1,0 +1,26 @@
+{
+ "id": "stock-course",
+ "name": "재고 첫걸음",
+ "role": "초보 관리자",
+ "summary": "시험용 일반 과정",
+ "lang": "ko",
+ "version": "2027-01-01",
+ "kind": "course",
+ "focus": [
+  "재고"
+ ],
+ "sources": [
+  {
+   "id": "book",
+   "title": "시험용 교재",
+   "kind": "pdf"
+  }
+ ],
+ "chapters": [
+  {
+   "id": 1,
+   "title": "1장",
+   "file": "ch1.json"
+  }
+ ]
+}
