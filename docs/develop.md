@@ -50,7 +50,8 @@ tools/check_pack.py    회사 팩 점검기
 tools/icon.py          아이콘 PNG 만들기
 build.py               배포 빌드
 sw.js                  오프라인용 서비스 작업자(빌드가 값을 채움)
-.github/workflows/pages.yml   main에 올리면 빌드해서 GitHub Pages에 공개
+.github/workflows/pages.yml   main에 올리면 시험·자료 점검 뒤 빌드해서 GitHub Pages에 공개
+.github/workflows/tests.yml   변경 요청(PR)마다 전체 시험
 tests/unit/            단위 시험(node)
 tests/*_test.py        점검기·빌드·브라우저 시험(pytest)
 ```
@@ -65,7 +66,7 @@ tests/*_test.py        점검기·빌드·브라우저 시험(pytest)
 
 ## 공개(GitHub Pages)
 
-`.github/workflows/pages.yml`이 `main`에 올릴 때마다 `npm ci` → `pip install Pillow` → 한글 글꼴 설치 → `python3 build.py`를 하고 `dist/`를 공개한다.
+`.github/workflows/pages.yml`이 `main`에 올릴 때마다 `npm ci` → `pip install Pillow` → 한글 글꼴 설치 → `npm test` → 모든 팩 자료 점검 → `python3 build.py`를 하고 `dist/`를 공개한다.
 저장소 Settings → Pages → Source를 **GitHub Actions**로 한 번 바꿔 두어야 한다.
 
 ## 저장

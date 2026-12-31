@@ -130,6 +130,8 @@ Claude는 경험·숫자·성과를 지어내지 않고, 레슨이 공개되므�
 
 ## 더 알아보기
 
+- 교육 과정을 주문부터 공개까지 만드는 순서: [공장 절차서](AGENTS.md), [작업 지시서 양식](docs/factory/work-order-template.md), [내용 검수표](docs/factory/review-checklist.md)
+- 무엇을 언제 만들었나: [LOG.md](LOG.md)
 - 개발·시험 방법: [docs/develop.md](docs/develop.md)
 - Claude가 따르는 변환 규칙과 레슨 형식: [CLAUDE.md](CLAUDE.md)
 - 라이선스: [MIT](LICENSE)

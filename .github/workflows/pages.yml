@@ -34,6 +34,14 @@ jobs:
           pip install Pillow
           sudo apt-get update
           sudo apt-get install -y fonts-nanum
+      - name: 시험 (깨지면 공개하지 않는다)
+        run: npm test
+      - name: 자료 점검 (모든 팩)
+        run: |
+          for d in data/packs/*/; do
+            [ -f "$d/pack.json" ] || continue
+            python3 tools/check_pack.py "$(basename "$d")"
+          done
       - name: 빌드
         run: python3 build.py
       - uses: actions/configure-pages@v5
