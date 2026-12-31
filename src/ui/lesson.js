@@ -27,6 +27,17 @@ export function waitScreen(root, app, error, retry) {
         : el("p", { class: "muted center" }, t`레슨을 펼치는 중…`))));
 }
 
+/** 문제를 풀다가 그 레슨의 설명 카드를 다시 펼쳐 보는 단추. 진행과 고른 답은 건드리지 않는다. */
+export function notesButton(lesson) {
+  if (!Array.isArray(lesson.cards) || !lesson.cards.length) return null;
+  return el("button", { type: "button", class: "study-notes", onclick: () => dialog({
+    cls: "notes-dialog", title: lesson.title,
+    body: lesson.cards.map((card, i) => el("section", null,
+      el("strong", null, t`설명 ${i + 1}/${lesson.cards.length}`), el("p", null, card.say))),
+    buttons: [{ label: t`문제로 돌아가기`, kind: "primary", value: true }],
+  }) }, icon("book"), t`레슨 설명 다시 보기`);
+}
+
 let renderToken = 0;
 
 export function render(root, app, params = {}) {
@@ -105,7 +116,7 @@ function run(root, app, pack, lesson) {
     mount(body, el("article", { class: "item-view", data: { index: cur.index, type: it.type } },
       cur.retry ? el("p", { class: "tag retry" }, icon("review"), t`다시 한 번`) : null,
       el("h1", { class: "q" }, q),
-      view.node));
+      view.node), notesButton(lesson));
     check = footButton(t`확인`, "primary", () => {
       const ok = judge(it, view.response());
       view.lock();
@@ -144,7 +155,7 @@ function run(root, app, pack, lesson) {
       step();
     });
     card.dataset.index = String(cur.index);
-    mount(body, card);
+    mount(body, card, notesButton(lesson));
   }
 
   function finish() {

@@ -313,6 +313,19 @@ button { cursor: pointer; }
 .wait-screen main { padding-top: 30vh; text-align: center; }
 .empty-screen main { padding-top: 20vh; }
 
+/* 레슨 설명 다시 보기 */
+.study-notes {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; min-height: 44px; margin-top: 14px; background: var(--accent-soft); color: var(--accent-ink);
+  font-weight: 700; padding: 8px 14px; border: 0; border-radius: 12px;
+}
+.notes-dialog { display: flex; flex-direction: column; overflow: hidden; }
+.notes-dialog .modal-body { overflow-y: auto; overscroll-behavior: contain; }
+.notes-dialog .modal-actions { flex: none; }
+.notes-dialog section { padding: 10px 0; border-top: 1px solid var(--line); }
+.notes-dialog strong { color: var(--accent-ink); font-size: .86rem; }
+.notes-dialog p { white-space: pre-line; }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
