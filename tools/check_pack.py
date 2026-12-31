@@ -165,6 +165,10 @@ def _lesson_errors(lesson, source_ids):
             if isinstance(it, dict) and it.get("type") in ("choice", "blank", "best") and _is_int(it.get("answer"))]
     if len(nums) >= 3 and len(set(nums)) == 1:
         errs.append(f"정답 번호가 모두 같음 (전부 {nums[0]})")
+    tfs = [it["answer"] for it in items
+           if isinstance(it, dict) and it.get("type") == "truefalse" and isinstance(it.get("answer"), bool)]
+    if len(tfs) >= 2 and len(set(tfs)) == 1:
+        warns.append(f"참/거짓 {len(tfs)}개의 답이 모두 {'참' if tfs[0] else '거짓'}이에요 (찍어서 맞히기 쉬워요. 섞어 주세요)")
     return errs, warns
 
 

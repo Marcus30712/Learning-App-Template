@@ -2,8 +2,14 @@
 
 [한국어](README.md)
 
-Drop in a company's **job posting, product manual and help-center articles**, and get a
-**mobile learning app** for studying that company's products and customer support.
+A **factory for learning services**. Start with one sentence ("make a course on X for Y"), and the same steps and checks turn it into a course in a **mobile learning app**. No programming needed: you decide what to teach and approve twice.
+
+| Order type | You provide | You get |
+|---|---|---|
+| **General course** | topic, audience, length, source material | a course of note cards, questions and speak-aloud cards |
+| **Company interview prep** | job posting, product manual, help-center articles | a course on that company's products and customer support |
+
+The steps are in the [factory procedure](AGENTS.md) (Korean): intake → course outline (**approval 1**) → authoring → automatic checks → content review → try it yourself (**approval 2**). Sections 1–8 below describe the **company interview prep** order in detail.
 
 - Swipe through cards, answer pick-the-right-one questions, and finish with **speak-aloud cards**: answer an interviewer's question or a customer's inquiry out loud.
 - Every question shows its **source** (document name and page).
@@ -133,7 +139,9 @@ The template includes a fictional company, **예시컴퍼니** (`data/packs/exam
 ## More
 
 - The steps from a course order to publishing: [factory procedure](AGENTS.md), [work order form](docs/factory/work-order-template.md), [content review checklist](docs/factory/review-checklist.md) (Korean)
-- What was made and when: [LOG.md](LOG.md) (Korean)
+- What was made and when: [LOG.md](LOG.md), [production record](docs/factory/results.tsv) (Korean)
+- Order queue: [docs/factory/backlog.md](docs/factory/backlog.md) · Lessons learned from reviews: [docs/factory/lessons.md](docs/factory/lessons.md) (Korean)
+- Making a new product for another field: [docs/factory/new-product.md](docs/factory/new-product.md) (Korean)
 - Development and tests: [docs/develop.md](docs/develop.md) (Korean)
 - Conversion rules and lesson format Claude follows: [CLAUDE.md](CLAUDE.md) (Korean)
 - License: [MIT](LICENSE)
