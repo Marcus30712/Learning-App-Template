@@ -378,6 +378,29 @@ def test_course_pack_uses_course_words(open_page, course_url, two_url):
     assert q.errors == []
 
 
+def test_line_breaks_in_cards_and_explanations_are_shown(open_page, course_url):
+    """설명 카드와 해설에 적은 줄 바꿈이 화면에서도 줄 바꿈으로 보인다(공식을 한 줄씩 보여 주려면 필요)"""
+    p = open_page(course_url)
+    page = p.page
+    page.wait_for_selector(".chooser-screen")
+    page.locator('[data-pack="stock-course"]').click()
+    home_ready(page)
+    page.locator("#now-start").click()
+    page.wait_for_selector(".card-view")
+    shown = page.locator(".card-view .say p").inner_text()
+    assert shown.split("\n") == ["재고는 팔려고 사 둔 상품이에요.", "팔리면 줄어들어요."], shown
+    fits(page, "줄 바꿈이 있는 카드")
+    page.locator("#next").click()
+    page.wait_for_selector(".item-view")
+    lesson = load_lesson(COURSE, "stock-course", "1-1")
+    idx = int(page.locator(".item-view").get_attribute("data-index"))
+    assert idx == 0
+    answer(page, lesson["items"][0])
+    page.wait_for_selector(".result:not([hidden])")
+    assert "\n" in page.locator(".result-explain").inner_text()
+    assert p.errors == []
+
+
 def test_two_packs_chooser(open_page, two_url):
     p = open_page(two_url)
     page = p.page
